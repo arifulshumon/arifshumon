@@ -68,7 +68,7 @@ main{margin-top:24px}section,article[id]{scroll-margin-top:100px}
 function size(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;p=Array.from({length:Math.min(90,w/14|0)},()=>[Math.random()*w,Math.random()*h,Math.random()-.5,Math.random()-.5])}
 function draw(){x.clearRect(0,0,w,h);x.fillStyle=x.strokeStyle="#808a99";p.forEach((a,i)=>{if(!still){a[0]+=a[2]*.6;a[1]+=a[3]*.6;if(a[0]<0||a[0]>w)a[2]*=-1;if(a[1]<0||a[1]>h)a[3]*=-1}x.globalAlpha=.8;x.beginPath();x.arc(a[0],a[1],2.5,0,7);x.fill();p.slice(i+1).forEach(b=>{if(Math.hypot(a[0]-b[0],a[1]-b[1])<120){x.globalAlpha=.3;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}})});if(!still)requestAnimationFrame(draw)}
 addEventListener("resize",()=>{size();if(still)draw()});size();draw();
-if(still)return;const t=document.getElementById("typed"),r=["Software Testing","Test Automation","API Testing","Security Testing"];let i=0,n=0,d=1;
+if(still)return;const t=document.getElementById("typed"),r=["Software Testing","Automation Testing","API Testing","Security Testing", "Load Testing"];let i=0,n=0,d=1;
 (function type(){n+=d;t.textContent=r[i].slice(0,n);let ms=d>0?110:50;if(n==r[i].length){d=-1;ms=1400}else if(!n){d=1;i=(i+1)%r.length}setTimeout(type,ms)})()})()
 </script></body>
 </html>
